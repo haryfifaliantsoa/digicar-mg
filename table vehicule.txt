@@ -1,0 +1,40 @@
+Créer une table vehicule dans PostgreSQL avec les éléments suivants:
+id_vehicule
+ministere (varchar), obligatoire
+direction (varchar), obligatoire
+service (varchar), obligatoire
+niveau_vehicule (varchar), non obligatoire
+nom_pf (varchar), non obligatoire
+prenom_pf (varchar), non obligatoire
+fonction_pf (varchar), non obligatoire
+tel_pf (varchar), non obligatoire
+email_pf (varchar), non obligatoire
+annee_vehicule (nombre), obligatoire
+code_soa (varchar), non obligatoire
+matricule_user (varchar), non obligatoire
+im_vehicule (varchar), obligatoire
+marque_vehicule (varchar), obligatoire
+type_vehicule (varchar), obligatoire
+genre_vehicule (varchar), obligatoire
+source_energie (varchar), obligatoire
+vin_vehicule (varchar), obligatoire
+categorie (booléenne), obligatoire
+annee_circulation (date), obligatoire
+etat_general (booléenne), obligatoire
+dispo_carte_grise (booléenne), obligatoire
+date_recensement (la date où la vehicule a été ajoutée dans la base de données), non obligatoire
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,241 @@
+***** RECENSEMENT.JSX FARANY
+
+import React, { useState } from 'react';
+
+const Recensement = () => {
+    // États pour les champs du formulaire
+    const [formData, setFormData] = useState({
+        annee_vehicule: '',
+        id_vehicule: '',
+        im_vehicule: '',
+        type_vehicule: '',
+        ministere: '',
+        direction: '',
+        service: '',
+        priseEnCharge: ''  // Ajoutez cette ligne        
+    });
+
+    const typeOptions = [
+        { value: '1', label: '1- Définitif' },
+        { value: '2', label: '2- Provisoire' },
+        { value: '3', label: '3- Projet (verte)' }
+    ];
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
+    return (
+        <div className="container mx-auto p-6">
+            {/* En-tête avec les champs Année et Réf équipe */}
+            <div className="flex gap-4 mb-6">
+                <div className="w-1/4">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Année
+                    </label>
+                    <input
+                        type="number"
+                        name="annee_vehicule"
+                        value={formData.annee_vehicule}
+                        onChange={handleChange}
+                        className="w-full p-2 border border-gray-300 rounded-md"
+                        placeholder="Année du véhicule"
+                    />
+                </div>
+                <div className="w-1/4">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Réf équipe
+                    </label>
+                    <input
+                        type="text"
+                        name="id_vehicule"
+                        value={formData.id_vehicule}
+                        onChange={handleChange}
+                        className="w-full p-2 border border-gray-300 rounded-md"
+                        placeholder="Référence équipe"
+                    />
+                </div>
+            </div>
+
+            {/* Section IMMATRICULATION */}
+            <div className="mb-8">
+                <h3 className="text-lg font-semibold mb-4 border-b pb-2">IMMATRICULATION</h3>
+                
+                <table className="min-w-full border border-gray-200">
+                    <tbody>
+                        {/* Ligne Numero */}
+                        <tr className="border-b">
+                            <td className="px-4 py-3 bg-gray-100 font-medium w-1/3">Numero</td>
+                            <td className="px-4 py-3 border-l">
+                                <input
+                                    type="text"
+                                    name="im_vehicule"
+                                    value={formData.im_vehicule}
+                                    onChange={handleChange}
+                                    className="w-full p-2 border border-gray-300 rounded"
+                                    placeholder="Numéro d'immatriculation"
+                                />
+                            </td>
+                            <td className="px-4 py-3 border-l bg-gray-50">
+                                {formData.im_vehicule || <span className="text-gray-400">(Saisissez un numéro)</span>}
+                            </td>
+                        </tr>
+                        
+                        {/* Ligne Type */}
+                        <tr>
+                            <td className="px-4 py-3 bg-gray-100 font-medium">Type</td>
+                            <td className="px-4 py-3 border-l">
+                                <select
+                                    name="type_vehicule"
+                                    value={formData.type_vehicule}
+                                    onChange={handleChange}
+                                    className="w-full p-2 border border-gray-300 rounded"
+                                >
+                                    <option value="">Sélectionnez un type</option>
+                                    {typeOptions.map(option => (
+                                        <option key={option.value} value={option.value}>
+                                            {option.label}
+                                        </option>
+                                    ))}
+                                </select>
+                            </td>
+                            <td className="px-4 py-3 border-l bg-gray-50">
+                                {formData.type_vehicule 
+                                    ? typeOptions.find(opt => opt.value === formData.type_vehicule)?.label 
+                                    : <span className="text-gray-400">(Sélectionnez un type)</span>}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+{/* Section DETENTEUR */}
+<div className="mb-8">
+    <h3 className="text-lg font-semibold mb-4 border-b pb-2">DETENTEUR</h3>
+    
+    <table className="min-w-full border border-gray-200">
+        <tbody>
+            {/* Ligne Ministère */}
+            <tr>
+                <td className="px-4 py-3 bg-gray-100 font-medium w-1/3">Ministère</td>
+                <td className="px-4 py-3 border-l">
+                    <select
+                        name="ministere"
+                        value={formData.ministere}
+                        onChange={handleChange}
+                        className="w-full p-2 border border-gray-300 rounded"
+                    >
+                        <option value="">Sélectionnez un ministère</option>
+                        <option value="01- (PRM) PRESIDENCE DE LA REPUBLIQUE">01- (PRM) PRESIDENCE DE LA REPUBLIQUE</option>
+                        <option value="02- SENAT">02- SENAT</option>
+                        <option value="03- (PRM) ASSEMBLEE NATIONALE">03- (PRM) ASSEMBLEE NATIONALE</option>
+                        <option value="04- (HCC) HAUTE COUR CONSTITUTIONNELLE">04- (HCC) HAUTE COUR CONSTITUTIONNELLE</option>
+                        <option value="05- PRIMATURE">05- PRIMATURE</option>
+                        <option value="06- (CFM) CONSEIL DU FAMPIHAVANANA MALAGASY">06- (CFM) CONSEIL DU FAMPIHAVANANA MALAGASY</option>
+                        <option value="07- (CENI) COMMISSION ELECTORALE NATIONALE INDEPENDANTE">07- (CENI) COMMISSION ELECTORALE NATIONALE INDEPENDANTE</option>
+                        <option value="11- MINISTÈRE DES AFFAIRES ETRANGÈRES">11- MINISTÈRE DES AFFAIRES ETRANGÈRES</option>
+                        <option value="12- MINISTÈRE DE LA DÉFENSE NATIONALE">12- MINISTÈRE DE LA DÉFENSE NATIONALE</option>
+                        <option value="13- SECRÉTARIAT D'ETAT AUPRÈS DU MINISTÈRE DE LA DÉFENSE NATIONALE CHARGÉ DE LA GENDARMERIE NATIONALE">13- SECRÉTARIAT D'ETAT AUPRÈS DU MINISTÈRE DE LA DÉFENSE NATIONALE CHARGÉ DE LA GENDARMERIE NATIONALE</option>
+                        <option value="14- (MID) MINISTÈRE DE L'INTÉRIEUR ET DE LA DÉCENTRALISATION">14- (MID) MINISTÈRE DE L'INTÉRIEUR ET DE LA DÉCENTRALISATION</option>
+                        <option value="15- (MSP) MINISTÈRE DE LA SÉCURITÉ PUBLIQUE">15- (MSP) MINISTÈRE DE LA SÉCURITÉ PUBLIQUE</option>
+                        <option value="16- MINISTÈRE DE LA JUSTICE">16- MINISTÈRE DE LA JUSTICE</option>
+                        <option value="21- (MEF) MINISTERE DE L'ECONOMIE ET DES FINANCES">21- (MEF) MINISTERE DE L'ECONOMIE ET DES FINANCES</option>
+                        <option value="32- (MTEFPLS) MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES">32- (MTEFPLS) MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES</option>
+                        <option value="34- (MICA) MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE L'ARTISANAT">34- (MICA) MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE L'ARTISANAT</option>
+                        <option value="35- (MTA) MINISTÈRE DU TOURISME">35- (MTA) MINISTÈRE DU TOURISME</option>
+                        <option value="36- (MICC) MINISTÈRE DU COMMERCE ET DE LA CONSOMMATION">36- (MICC) MINISTÈRE DU COMMERCE ET DE LA CONSOMMATION</option>
+                        <option value="37- (MCC) MINISTERE DE LA COMMUNICATION ET DE LA CULTURE">37- (MCC) MINISTERE DE LA COMMUNICATION ET DE LA CULTURE</option>
+                        <option value="41- (MinAE) MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE ET DE LA PECHE">41- (MinAE) MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE ET DE LA PECHE</option>
+                        <option value="44- (MEDD) MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE">44- (MEDD) MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE</option>
+                        <option value="51- (MEH) MINISTERE DE L'ENERGIE, DE L'EAU ET DES HYDROCARBURES">51- (MEH) MINISTERE DE L'ENERGIE, DE L'EAU ET DES HYDROCARBURES</option>
+                        <option value="53- (MMRS) MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES">53- (MMRS) MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES</option>
+                        <option value="61- (MTP) MINISTÈRE DES TRAVAUX PUBLICS ET DES INFRASTRUCTURES">61- (MTP) MINISTÈRE DES TRAVAUX PUBLICS ET DES INFRASTRUCTURES</option>
+                        <option value="62- (MATP) MINISTERE DE L'AMENAGEMENT DU TERRITOIRE, DE L'HABITAT ET DES TRAVAUX PUBLICS">62- (MATP) MINISTERE DE L'AMENAGEMENT DU TERRITOIRE, DE L'HABITAT ET DES TRAVAUX PUBLICS</option>
+                        <option value="63- (MTTM) MINISTERE DES TRANSPORTS, DU TOURISME ET DE LA METEOROLOGIE">63- (MTTM) MINISTERE DES TRANSPORTS, DU TOURISME ET DE LA METEOROLOGIE</option>
+                        <option value="66- (MNDPT) MINISTÈRE DES POSTES, DES TÉLÉCOMMUNICATIONS ET DU DÉVELOPPEMENT NUMÉRIQUE">66- (MNDPT) MINISTÈRE DES POSTES, DES TÉLÉCOMMUNICATIONS ET DU DÉVELOPPEMENT NUMÉRIQUE</option>
+                        <option value="71- (MinSANP) MINISTÈRE DE LA SANTÉ PUBLIQUE">71- (MinSANP) MINISTÈRE DE LA SANTÉ PUBLIQUE</option>
+                        <option value="75- (MJS) MINISTÈRE DE LA JEUNESSE ET DES SPORTS">75- (MJS) MINISTÈRE DE LA JEUNESSE ET DES SPORTS</option>
+                        <option value="76- (MPPSPF) MINISTÈRE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME">76- (MPPSPF) MINISTÈRE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME</option>
+                        <option value="81- (MEN) MINISTERE DE L'EDUCATION NATIONALE ET DE L'ENSEIGNEMENT TECHNIQUE ET PROFESSIONNEL">81- (MEN) MINISTERE DE L'EDUCATION NATIONALE ET DE L'ENSEIGNEMENT TECHNIQUE ET PROFESSIONNEL</option>
+                        <option value="84- (MESUPRES) MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE">84- (MESUPRES) MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE</option>
+                        <option value="86- (MCPASP) MINISTÈRE DE LA CULTURE, DE LA PROMOTION DE L'ARTISANAT ET DE LA SAUVEGARDE DU PATRIMOINE">86- (MCPASP) MINISTÈRE DE LA CULTURE, DE LA PROMOTION DE L'ARTISANAT ET DE LA SAUVEGARDE DU PATRIMOINE</option>
+                        <option value="91- (HCDDED) HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT">91- (HCDDED) HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT</option>
+                        <option value="92- (CNIDH) COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME">92- (CNIDH) COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME</option>
+                        <option value="93- (HCJ) HAUTE COUR DE JUSTICE">93- (HCJ) HAUTE COUR DE JUSTICE</option>
+                    </select>
+                </td>
+                <td className="px-4 py-3 border-l bg-gray-50">
+                    {formData.ministere || <span className="text-gray-400">(Sélectionnez un ministère)</span>}
+                </td>
+            </tr>
+            {/* Ligne Direction */}
+            <tr className="border-b">
+                            <td className="px-4 py-3 bg-gray-100 font-medium w-1/3">Direction</td>
+                            <td className="px-4 py-3 border-l">
+                                <input
+                                    type="text"
+                                    name="direction"
+                                    value={formData.direction}
+                                    onChange={handleChange}
+                                    className="w-full p-2 border border-gray-300 rounded"
+                                    placeholder="Direction"
+                                />
+                            </td>
+                            <td className="px-4 py-3 border-l bg-gray-50">
+                                {formData.direction || <span className="text-gray-400">(Saisissez la direction)</span>}
+                            </td>
+                        </tr>
+                        
+            {/* Ligne Service */}
+            <tr className="border-b">
+                            <td className="px-4 py-3 bg-gray-100 font-medium w-1/3">Service</td>
+                            <td className="px-4 py-3 border-l">
+                                <input
+                                    type="text"
+                                    name="service"
+                                    value={formData.service}
+                                    onChange={handleChange}
+                                    className="w-full p-2 border border-gray-300 rounded"
+                                    placeholder="Service"
+                                />
+                            </td>
+                            <td className="px-4 py-3 border-l bg-gray-50">
+                                {formData.service || <span className="text-gray-400">(Saisissez le service)</span>}
+                            </td>
+                        </tr> 
+
+{/* Ligne Prise en charge */}
+<tr className="border-b">
+    <td className="px-4 py-3 bg-gray-100 font-medium w-1/3">Prise en charge</td>
+    <td className="px-4 py-3 border-l">
+        <select
+            className="w-full p-2 border border-gray-300 rounded"
+            onChange={(e) => setFormData(prev => ({...prev, priseEnCharge: e.target.value}))}
+            value={formData.priseEnCharge || ''}
+        >
+            <option value="">Sélectionnez une option</option>
+            <option value="0- Non">0- Non</option>
+            <option value="1- Oui">1- Oui</option>
+        </select>
+    </td>
+    <td className="px-4 py-3 border-l bg-gray-50">
+        {formData.priseEnCharge || <span className="text-gray-400">(Sélectionnez une option)</span>}
+    </td>
+</tr>
+
+
+        </tbody>
+    </table>
+</div>
+
+            
+        </div>
+    );
+};
+
+export default Recensement;
